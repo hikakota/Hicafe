@@ -11,8 +11,21 @@
 <p><%= @product.description %></p>
 <p>お気に入り：<%= @favorites_count %>件</p>
 
+<%# お気に入りボタン %>
 <% if user_signed_in? %>
-  <button>お気に入り登録（仮）</button>
+  <% if @is_favorited %>
+    <%= button_to "★ お気に入り解除", product_favorite_path(@product), method: :delete %>
+  <% else %>
+    <%= button_to "☆ お気に入り登録", product_favorite_path(@product), method: :post %>
+  <% end %>
+<% end %>
+
+<%# フラッシュメッセージ %>
+<% if notice %>
+  <p style="color: green;"><%= notice %></p>
+<% end %>
+<% if alert %>
+  <p style="color: red;"><%= alert %></p>
 <% end %>
 
 <%# 過去の作成履歴 %>
@@ -36,22 +49,40 @@
 
 <%# レビュー %>
 <section>
-  <h2>レビュー</h2>
+  <h2>レビュー（<%= @reviews.count %>件）</h2>
   <% if @reviews.any? %>
     <% @reviews.each do |review| %>
       <div>
-        <p><%= review.user.name %></p>
-        <p>★ <%= review.rank %></p>
+        <p><%= review.user.name %> ／ ★ <%= review.rank %></p>
         <p><%= review.content %></p>
+        <% if user_signed_in? && review.user == current_user %>
+          <%= button_to "削除", product_review_path(@product, review), method: :delete,
+              data: { confirm: "削除しますか？" } %>
+        <% end %>
       </div>
     <% end %>
   <% else %>
     <p>レビューはありません</p>
   <% end %>
 
-  <% if user_signed_in? %>
-    <h3>レビューを書く（仮）</h3>
-    <button>投稿する（仮）</button>
+  <%# レビュー投稿フォーム（ログイン済み・未投稿のみ表示） %>
+  <% if user_signed_in? && !@already_reviewed %>
+    <h3>レビューを書く</h3>
+    <%= form_with url: product_reviews_path(@product) do |f| %>
+      <div>
+        <%= f.label :rank, "評価" %>
+        <%= f.select :rank, (1..5).map { |i| ["★#{i}", i] } %>
+      </div>
+      <div>
+        <%= f.label :content, "コメント（300文字以内）" %>
+        <%= f.text_area :content, maxlength: 300, rows: 4 %>
+      </div>
+      <%= f.submit "投稿する" %>
+    <% end %>
+  <% elsif user_signed_in? && @already_reviewed %>
+    <p>レビュー済みです</p>
+  <% else %>
+    <p><%= link_to "ログイン", new_user_session_path %>するとレビューできます</p>
   <% end %>
 </section>
 
