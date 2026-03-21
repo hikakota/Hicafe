@@ -1,19 +1,29 @@
-<h1>商品一覧</h1>
+<h1 class="text-2xl font-bold text-stone-800 mb-6">商品一覧</h1>
 
 <% if @products.any? %>
-  <% @products.each do |product| %>
-    <div>
-      <% if product.image_url.present? %>
-        <%= image_tag product.image_url, alt: product.name %>
-      <% else %>
-        <div>（画像なし）</div>
-      <% end %>
-      <p><%= product.category %></p>
-      <h2><%= link_to product.name, product_path(product) %></h2>
-      <p><%= product.description %></p>
-      <p>お気に入り：<%= product.favorites.count %>件</p>
-    </div>
-  <% end %>
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+    <% @products.each do |product| %>
+      <div class="bg-white border border-amber-100 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+        <% if product.image_url.present? %>
+          <%= image_tag product.image_url, alt: product.name, class: "w-full h-36 object-cover" %>
+        <% else %>
+          <div class="w-full h-36 bg-amber-50 flex items-center justify-center text-stone-400 text-sm">
+            画像なし
+          </div>
+        <% end %>
+        <div class="p-3">
+          <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">
+            <%= product.category %>
+          </span>
+          <h2 class="font-semibold text-stone-800 mt-1 text-sm">
+            <%= link_to product.name, product_path(product), class: "hover:text-amber-600" %>
+          </h2>
+          <p class="text-xs text-stone-500 mt-1 line-clamp-2"><%= product.description %></p>
+          <p class="text-xs text-stone-400 mt-2">♡ <%= product.favorites.count %>件</p>
+        </div>
+      </div>
+    <% end %>
+  </div>
 <% else %>
-  <p>商品が登録されていません</p>
+  <p class="text-stone-400 text-sm">商品が登録されていません</p>
 <% end %>

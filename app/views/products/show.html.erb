@@ -1,89 +1,111 @@
-<h1><%= @product.name %></h1>
+<div class="max-w-2xl mx-auto">
 
-<% if @product.image_url.present? %>
-  <%= image_tag @product.image_url, alt: @product.name %>
-<% else %>
-  <div>（画像なし）</div>
-<% end %>
+  <%# 商品メイン %>
+  <div class="bg-white border border-amber-100 rounded-2xl shadow-sm overflow-hidden mb-6">
+    <% if @product.image_url.present? %>
+      <%= image_tag @product.image_url, alt: @product.name, class: "w-full h-56 object-cover" %>
+    <% else %>
+      <div class="w-full h-56 bg-amber-50 flex items-center justify-center text-stone-400">
+        画像なし
+      </div>
+    <% end %>
 
-<p>カテゴリー：<%= @product.category %></p>
-<p>消費期限：<%= @product.expiry_info.presence || "未設定" %></p>
-<p><%= @product.description %></p>
-<p>お気に入り：<%= @favorites_count %>件</p>
+    <div class="p-6">
+      <div class="flex items-start justify-between mb-2">
+        <h1 class="text-2xl font-bold text-stone-800"><%= @product.name %></h1>
+        <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full ml-2 whitespace-nowrap">
+          <%= @product.category %>
+        </span>
+      </div>
 
-<%# お気に入りボタン %>
-<% if user_signed_in? %>
-  <% if @is_favorited %>
-    <%= button_to "★ お気に入り解除", product_favorite_path(@product), method: :delete %>
-  <% else %>
-    <%= button_to "☆ お気に入り登録", product_favorite_path(@product), method: :post %>
-  <% end %>
-<% end %>
+      <p class="text-stone-500 text-sm mb-1">消費期限：<%= @product.expiry_info.presence || "未設定" %></p>
+      <p class="text-stone-700 text-sm mt-3 leading-relaxed"><%= @product.description %></p>
+      <p class="text-stone-400 text-sm mt-3">♡ <%= @favorites_count %>件</p>
 
-<%# フラッシュメッセージ %>
-<% if notice %>
-  <p style="color: green;"><%= notice %></p>
-<% end %>
-<% if alert %>
-  <p style="color: red;"><%= alert %></p>
-<% end %>
-
-<%# 過去の作成履歴 %>
-<section>
-  <h2>過去の作成履歴</h2>
-  <% if @production_histories.any? %>
-    <ul>
-      <% @production_histories.each do |history| %>
-        <li>
-          <%= history.made_on.strftime("%Y年%m月%d日") %>
-          <% if history.note.present? %>
-            ：<%= history.note %>
+      <%# お気に入りボタン %>
+      <% if user_signed_in? %>
+        <div class="mt-4">
+          <% if @is_favorited %>
+            <%= button_to "★ お気に入り解除", product_favorite_path(@product), method: :delete,
+                class: "bg-amber-400 hover:bg-amber-500 text-white text-sm font-medium px-5 py-2 rounded-lg transition-colors" %>
+          <% else %>
+            <%= button_to "☆ お気に入り登録", product_favorite_path(@product), method: :post,
+                class: "bg-white border border-amber-400 text-amber-600 hover:bg-amber-50 text-sm font-medium px-5 py-2 rounded-lg transition-colors" %>
           <% end %>
-        </li>
+        </div>
       <% end %>
-    </ul>
-  <% else %>
-    <p>作成履歴はありません</p>
-  <% end %>
-</section>
+    </div>
+  </div>
 
-<%# レビュー %>
-<section>
-  <h2>レビュー（<%= @reviews.count %>件）</h2>
-  <% if @reviews.any? %>
-    <% @reviews.each do |review| %>
-      <div>
-        <p><%= review.user.name %> ／ ★ <%= review.rank %></p>
-        <p><%= review.content %></p>
-        <% if user_signed_in? && review.user == current_user %>
-          <%= button_to "削除", product_review_path(@product, review), method: :delete,
-              data: { confirm: "削除しますか？" } %>
+  <%# 過去の作成履歴 %>
+  <section class="bg-white border border-amber-100 rounded-2xl shadow-sm p-5 mb-6">
+    <h2 class="text-base font-bold text-stone-700 mb-3">📅 過去の作成履歴</h2>
+    <% if @production_histories.any? %>
+      <ul class="space-y-1">
+        <% @production_histories.each do |history| %>
+          <li class="text-sm text-stone-600">
+            <%= history.made_on.strftime("%Y年%m月%d日") %>
+            <% if history.note.present? %>
+              <span class="text-stone-400">：<%= history.note %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-stone-400 text-sm">作成履歴はありません</p>
+    <% end %>
+  </section>
+
+  <%# レビュー %>
+  <section class="bg-white border border-amber-100 rounded-2xl shadow-sm p-5 mb-6">
+    <h2 class="text-base font-bold text-stone-700 mb-4">💬 レビュー（<%= @reviews.count %>件）</h2>
+
+    <% if @reviews.any? %>
+      <div class="space-y-4 mb-6">
+        <% @reviews.each do |review| %>
+          <div class="border-b border-amber-50 pb-4 last:border-0">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-medium text-stone-700"><%= review.user.name %></span>
+              <span class="text-amber-500 text-sm">★ <%= review.rank %></span>
+            </div>
+            <p class="text-sm text-stone-600"><%= review.content %></p>
+            <% if user_signed_in? && review.user == current_user %>
+              <%= button_to "削除", product_review_path(@product, review), method: :delete,
+                  data: { confirm: "削除しますか？" },
+                  class: "text-xs text-red-400 hover:text-red-600 mt-1 bg-transparent border-none cursor-pointer" %>
+            <% end %>
+          </div>
         <% end %>
       </div>
+    <% else %>
+      <p class="text-stone-400 text-sm mb-4">レビューはありません</p>
     <% end %>
-  <% else %>
-    <p>レビューはありません</p>
-  <% end %>
 
-  <%# レビュー投稿フォーム（ログイン済み・未投稿のみ表示） %>
-  <% if user_signed_in? && !@already_reviewed %>
-    <h3>レビューを書く</h3>
-    <%= form_with url: product_reviews_path(@product) do |f| %>
-      <div>
-        <%= f.label :rank, "評価" %>
-        <%= f.select :rank, (1..5).map { |i| ["★#{i}", i] } %>
-      </div>
-      <div>
-        <%= f.label :content, "コメント（300文字以内）" %>
-        <%= f.text_area :content, maxlength: 300, rows: 4 %>
-      </div>
-      <%= f.submit "投稿する" %>
+    <%# レビュー投稿フォーム %>
+    <% if user_signed_in? && !@already_reviewed %>
+      <h3 class="text-sm font-semibold text-stone-700 mb-3">レビューを書く</h3>
+      <%= form_with url: product_reviews_path(@product) do |f| %>
+        <div class="mb-3">
+          <%= f.label :rank, "評価", class: "block text-sm text-stone-600 mb-1" %>
+          <%= f.select :rank, (1..5).map { |i| ["★#{i}", i] },
+              {}, class: "border border-amber-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 bg-white" %>
+        </div>
+        <div class="mb-3">
+          <%= f.label :content, "コメント（300文字以内）", class: "block text-sm text-stone-600 mb-1" %>
+          <%= f.text_area :content, maxlength: 300, rows: 4,
+              class: "w-full border border-amber-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 resize-none" %>
+        </div>
+        <%= f.submit "投稿する",
+            class: "bg-amber-400 hover:bg-amber-500 text-white text-sm font-medium px-5 py-2 rounded-lg transition-colors cursor-pointer" %>
+      <% end %>
+    <% elsif user_signed_in? && @already_reviewed %>
+      <p class="text-sm text-stone-400">レビュー済みです</p>
+    <% else %>
+      <p class="text-sm text-stone-500">
+        <%= link_to "ログイン", new_user_session_path, class: "text-amber-600 hover:underline" %>するとレビューできます
+      </p>
     <% end %>
-  <% elsif user_signed_in? && @already_reviewed %>
-    <p>レビュー済みです</p>
-  <% else %>
-    <p><%= link_to "ログイン", new_user_session_path %>するとレビューできます</p>
-  <% end %>
-</section>
+  </section>
 
-<%= link_to "一覧に戻る", products_path %>
+  <%= link_to "← 一覧に戻る", products_path, class: "text-sm text-amber-600 hover:underline" %>
+</div>
