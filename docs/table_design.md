@@ -42,7 +42,7 @@
 |---------|-----|------|------|
 | id | bigint | NO | PK |
 | name | string | NO | 商品名 |
-| category | string | NO | |
+| category | integer | NO | enum（cake / cookie / bread / other） |
 | description | text | YES | 商品説明 |
 | expiry_info | string | YES | 消費期限 |
 | image_url | string | YES | Cloudinary URL |
@@ -161,8 +161,8 @@ products ──< vote_campaign_products >── vote_campaigns
 
 ---
 
-## 未決定事項
+## 決定事項
 
-- [ ] votesのuser_idはNULL許容か（未ログインユーザーの投票を許可するか）
-- [ ] カテゴリーは固定enum管理か自由入力か
-- [ ] 会員ランクの種類と昇格条件
+- [x] votesのuser_idはNULL許容（未ログインユーザーの投票を許可する）
+- [x] カテゴリーはenum管理（Railsのenumで固定値を定義）
+- [ ] 会員ランクの種類と昇格条件（将来の拡張で対応、現在は `normal` のみ）
