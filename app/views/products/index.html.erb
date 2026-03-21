@@ -1,0 +1,19 @@
+<h1>商品一覧</h1>
+
+<% if @products.any? %>
+  <% @products.each do |product| %>
+    <div>
+      <% if product.image_url.present? %>
+        <%= image_tag product.image_url, alt: product.name %>
+      <% else %>
+        <div>（画像なし）</div>
+      <% end %>
+      <p><%= product.category %></p>
+      <h2><%= link_to product.name, product_path(product) %></h2>
+      <p><%= product.description %></p>
+      <p>お気に入り：<%= product.favorites.count %>件</p>
+    </div>
+  <% end %>
+<% else %>
+  <p>商品が登録されていません</p>
+<% end %>

@@ -1,0 +1,58 @@
+<h1><%= @product.name %></h1>
+
+<% if @product.image_url.present? %>
+  <%= image_tag @product.image_url, alt: @product.name %>
+<% else %>
+  <div>（画像なし）</div>
+<% end %>
+
+<p>カテゴリー：<%= @product.category %></p>
+<p>消費期限：<%= @product.expiry_info.presence || "未設定" %></p>
+<p><%= @product.description %></p>
+<p>お気に入り：<%= @favorites_count %>件</p>
+
+<% if user_signed_in? %>
+  <button>お気に入り登録（仮）</button>
+<% end %>
+
+<%# 過去の作成履歴 %>
+<section>
+  <h2>過去の作成履歴</h2>
+  <% if @production_histories.any? %>
+    <ul>
+      <% @production_histories.each do |history| %>
+        <li>
+          <%= history.made_on.strftime("%Y年%m月%d日") %>
+          <% if history.note.present? %>
+            ：<%= history.note %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>作成履歴はありません</p>
+  <% end %>
+</section>
+
+<%# レビュー %>
+<section>
+  <h2>レビュー</h2>
+  <% if @reviews.any? %>
+    <% @reviews.each do |review| %>
+      <div>
+        <p><%= review.user.name %></p>
+        <p>★ <%= review.rank %></p>
+        <p><%= review.content %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p>レビューはありません</p>
+  <% end %>
+
+  <% if user_signed_in? %>
+    <h3>レビューを書く（仮）</h3>
+    <button>投稿する（仮）</button>
+  <% end %>
+</section>
+
+<%= link_to "一覧に戻る", products_path %>

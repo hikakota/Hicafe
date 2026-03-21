@@ -1,0 +1,56 @@
+<h1>hicafe</h1>
+<p>誕生日・クリスマスなど特別な日のスイーツをリクエストできます</p>
+
+<%# 投票フォーム %>
+<% if @active_campaign %>
+  <section>
+    <h2>投票受付中：<%= @active_campaign.title %></h2>
+    <p><%= @active_campaign.description %></p>
+
+    <% @active_campaign.products.each do |product| %>
+      <div>
+        <% if product.image_url.present? %>
+          <%= image_tag product.image_url, alt: product.name %>
+        <% else %>
+          <div>（画像なし）</div>
+        <% end %>
+        <p><%= product.name %></p>
+      </div>
+    <% end %>
+
+    <div>
+      <label>自由記入（上記以外のリクエスト）</label>
+      <input type="text" placeholder="例：モンブラン" />
+    </div>
+    <button>投票する（仮）</button>
+  </section>
+<% else %>
+  <section>
+    <h2>現在投票は受け付けていません</h2>
+  </section>
+<% end %>
+
+<%# 商品一覧 %>
+<section>
+  <h2>商品一覧</h2>
+  <% if @products.any? %>
+    <div>
+      <% @products.each do |product| %>
+        <div>
+          <% if product.image_url.present? %>
+            <%= image_tag product.image_url, alt: product.name %>
+          <% else %>
+            <div>（画像なし）</div>
+          <% end %>
+          <p><%= Product.categories.key(product.category) %></p>
+          <h3><%= link_to product.name, product_path(product) %></h3>
+          <p><%= product.description %></p>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p>商品が登録されていません</p>
+  <% end %>
+
+  <%= link_to "商品をすべて見る", products_path %>
+</section>
