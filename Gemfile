@@ -49,8 +49,8 @@ gem "sassc-rails"
 # 認証
 # ============================================================
 
-# ユーザー認証
-gem "devise"
+# ユーザー認証（Rails 7.0対応のため4.x系を使用）
+gem "devise", "~> 4.9"
 
 # Google OAuthログイン
 gem "omniauth-google-oauth2"
