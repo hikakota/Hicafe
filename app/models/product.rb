@@ -10,4 +10,13 @@ class Product < ApplicationRecord
 
   validates :name, presence: true
   validates :category, presence: true
+
+  def self.ransackable_attributes(auth_object = nil)
+    %w[category cost created_at description expiry_info freezable id
+       image_url ingredients main_ingredient_season memo name recipe updated_at]
+  end
+
+  def self.ransackable_associations(auth_object = nil)
+    %w[favorites production_histories reviews vote_campaign_products vote_campaigns]
+  end
 end
