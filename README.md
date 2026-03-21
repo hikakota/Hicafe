@@ -1,24 +1,27 @@
-# README
+# hicafe
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+誕生日・クリスマスなど特別な日のスイーツをリクエスト・投票・管理するサイトです。
 
-Things you may want to cover:
+## 概要
 
-* Ruby version
+- スイーツの投票キャンペーンを開催し、メンバーが食べたいものを投票できる
+- 商品ごとにレビューやお気に入り登録ができる
+- Googleアカウントでログイン
 
-* System dependencies
+## 技術スタック
 
-* Configuration
+| レイヤー | 技術 |
+|---------|------|
+| フレームワーク | Ruby on Rails 7.0 |
+| データベース | PostgreSQL（本番: Neon） |
+| 認証 | Devise + Google OAuth2 |
+| ホスティング | Render.com |
+| 画像ストレージ | Cloudinary |
+| CSSフレームワーク | Tailwind CSS |
 
-* Database creation
+## ドキュメント
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- [技術スタック設計書](docs/tech_stack.md)
+- [テーブル設計書](docs/table_design.md)
+- [初回セットアップ](docs/setup.md)
+- [開発ガイド](docs/development.md)
