@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
@@ -16,7 +17,7 @@
         <span><%= current_user.name %></span>
         <%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
       <% else %>
-        <%= link_to "Googleでログイン", user_google_oauth2_omniauth_authorize_path, method: :post %>
+        <%= button_to "Googleでログイン", user_google_oauth2_omniauth_authorize_path, data: { turbo: false } %>
       <% end %>
     </nav>
 
