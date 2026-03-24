@@ -1,0 +1,76 @@
+<%# ヒーローセクション %>
+<section class="text-center py-12">
+  <h1 class="text-4xl font-bold text-amber-600 mb-3">hicafe</h1>
+  <p class="text-stone-600 text-lg">誕生日・クリスマスなど特別な日のスイーツをリクエストできます</p>
+</section>
+
+<%# 投票セクション %>
+<% if @active_campaign %>
+  <section class="bg-white border border-amber-200 rounded-2xl shadow-sm p-6 mb-10">
+    <h2 class="text-xl font-bold text-stone-800 mb-2">🗳️ 投票受付中：<%= @active_campaign.title %></h2>
+    <p class="text-stone-500 text-sm mb-6"><%= @active_campaign.description %></p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+      <% @active_campaign.products.each do |product| %>
+        <div class="bg-amber-50 border border-amber-100 rounded-xl p-3 text-center">
+          <% if product.image_url.present? %>
+            <%= image_tag product.image_url, alt: product.name, class: "w-full h-28 object-cover rounded-lg mb-2" %>
+          <% else %>
+            <div class="w-full h-28 bg-amber-100 rounded-lg mb-2 flex items-center justify-center text-stone-400 text-sm">
+              画像なし
+            </div>
+          <% end %>
+          <p class="text-sm font-medium text-stone-700"><%= product.name %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm text-stone-600 mb-1">自由記入（上記以外のリクエスト）</label>
+      <input type="text" placeholder="例：モンブラン"
+             class="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 bg-white" />
+    </div>
+    <button class="bg-amber-400 hover:bg-amber-500 text-white font-medium px-6 py-2 rounded-lg transition-colors">
+      投票する（仮）
+    </button>
+  </section>
+<% else %>
+  <section class="bg-white border border-amber-100 rounded-2xl p-6 mb-10 text-center text-stone-500">
+    現在投票は受け付けていません
+  </section>
+<% end %>
+
+<%# 商品一覧 %>
+<section>
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-lg font-bold text-stone-800">商品一覧</h2>
+    <%= link_to "すべて見る →", products_path, class: "text-sm text-amber-600 hover:underline" %>
+  </div>
+
+  <% if @products.any? %>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <% @products.each do |product| %>
+        <div class="bg-white border border-amber-100 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+          <% if product.image_url.present? %>
+            <%= image_tag product.image_url, alt: product.name, class: "w-full h-36 object-cover" %>
+          <% else %>
+            <div class="w-full h-36 bg-amber-50 flex items-center justify-center text-stone-400 text-sm">
+              画像なし
+            </div>
+          <% end %>
+          <div class="p-3">
+            <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">
+              <%= Product.categories.key(product.category) %>
+            </span>
+            <h3 class="font-semibold text-stone-800 mt-1 text-sm">
+              <%= link_to product.name, product_path(product), class: "hover:text-amber-600" %>
+            </h3>
+            <p class="text-xs text-stone-500 mt-1 line-clamp-2"><%= product.description %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-stone-400 text-sm">商品が登録されていません</p>
+  <% end %>
+</section>

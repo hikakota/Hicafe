@@ -1,0 +1,39 @@
+# Rails標準
+/.bundle
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/.keep
+/tmp/cache/assets
+/public/assets
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+.byebug_history
+
+# 環境変数・シークレット（絶対にコミットしない）
+.env
+.env.*
+!.env.example
+/config/master.key
+/config/credentials/*.key
+
+# ローカルDB設定（各自の環境で異なる）
+/config/database.yml.local
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# エディタ
+.idea/
+.vscode/
+*.swp
+*.swo
+
+/app/assets/builds/*
+!/app/assets/builds/.keep
